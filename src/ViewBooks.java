@@ -8,7 +8,8 @@
  * @author C-ROAD
  */
 public class ViewBooks extends javax.swing.JFrame {
-    
+    public static java.util.ArrayList<String[]> borrowedRecords =
+    new java.util.ArrayList<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewBooks.class.getName());
 
     /**
@@ -42,8 +43,37 @@ public class ViewBooks extends javax.swing.JFrame {
         txtReturnDate = new javax.swing.JTextField();
         btnBorrow = new javax.swing.JButton();
         btnReturn = new javax.swing.JButton();
+        btnAddBook = new javax.swing.JButton();
+        btnEditBook = new javax.swing.JButton();
+        btnDeleteBook = new javax.swing.JButton();
+        txtNewBookID = new javax.swing.JLabel();
+        txtNewBookTitle = new javax.swing.JLabel();
+        txtNewAuthor = new javax.swing.JLabel();
+        txtNewCategory = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        txtBookIDInput = new javax.swing.JTextField();
+        txtBookTitleInput = new javax.swing.JTextField();
+        txtAuthorInput = new javax.swing.JTextField();
+        txtCategoryInput = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        txtCopiesInput = new javax.swing.JTextField();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        jMenu3 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        jMenuItem4 = new javax.swing.JMenuItem();
+        jMenu5 = new javax.swing.JMenu();
+        jMenuItem5 = new javax.swing.JMenuItem();
+        jMenu6 = new javax.swing.JMenu();
+        jMenuItem6 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("View Books");
 
         jLabel1.setText("View Books");
 
@@ -59,15 +89,20 @@ public class ViewBooks extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"101", "Java", "Ahmad", "CS", "Available2"},
-                {"102", "DataBase", "Ali", "CS", "borrowed"},
-                {"103", "HTML", "Omar", "Web", "Available2"},
-                {null, null, null, null, null}
+                {"101", "Java", "Ahmad", "CS", "5", "5"},
+                {"102", "DataBase", "Ali", "CS", "3", "3"},
+                {"103", "HTML", "Omar", "Web", "4", "4"},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Book ID", "Book Title", "Author", "Category", "Status"
+                "Book ID", "Book Title", "Author", "Category", "Total Copies", "Available Copies"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jLabel3.setText("Member ID:");
@@ -82,83 +117,239 @@ public class ViewBooks extends javax.swing.JFrame {
         btnReturn.setText("Return Book");
         btnReturn.addActionListener(this::btnReturnActionPerformed);
 
+        btnAddBook.setText(" Add Book");
+        btnAddBook.addActionListener(this::btnAddBookActionPerformed);
+
+        btnEditBook.setText(" Edit Book");
+        btnEditBook.addActionListener(this::btnEditBookActionPerformed);
+
+        btnDeleteBook.setText(" Delete Book");
+        btnDeleteBook.addActionListener(this::btnDeleteBookActionPerformed);
+
+        txtNewBookID.setText(" Book ID");
+
+        txtNewBookTitle.setText(" Book Title");
+
+        txtNewAuthor.setText("Author");
+
+        txtNewCategory.setText("Category");
+
+        jLabel6.setText("Book Management");
+
+        jLabel7.setText("Book Information");
+
+        txtBookIDInput.setText("Enter ID");
+
+        txtBookTitleInput.setText("Enter Title");
+
+        txtAuthorInput.setText("Enter Author");
+
+        txtCategoryInput.setText("Enter Category");
+
+        jLabel8.setText("Number of Copies");
+
+        jMenu1.setText("Home");
+
+        jMenuItem1.setText("Dashboard");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu1.add(jMenuItem1);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Books");
+
+        jMenuItem2.setText("View Books");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
+        jMenu2.add(jMenuItem2);
+
+        jMenuBar1.add(jMenu2);
+
+        jMenu3.setText("Members");
+
+        jMenuItem3.setText("Manage Members");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
+        jMenu3.add(jMenuItem3);
+
+        jMenuBar1.add(jMenu3);
+
+        jMenu4.setText("Librarians");
+
+        jMenuItem4.setText("Manage Members");
+        jMenuItem4.addActionListener(this::jMenuItem4ActionPerformed);
+        jMenu4.add(jMenuItem4);
+
+        jMenuBar1.add(jMenu4);
+
+        jMenu5.setText("Reports");
+
+        jMenuItem5.setText("View Reports");
+        jMenuItem5.addActionListener(this::jMenuItem5ActionPerformed);
+        jMenu5.add(jMenuItem5);
+
+        jMenuBar1.add(jMenu5);
+
+        jMenu6.setText("Account");
+
+        jMenuItem6.setText("Logout");
+        jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
+        jMenu6.add(jMenuItem6);
+
+        jMenuBar1.add(jMenu6);
+
+        setJMenuBar(jMenuBar1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtBorrowMemberID))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(18, 18, 18))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtBorrowBookID, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtReturnDate, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(84, 84, 84)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(txtNewCategory, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(txtNewAuthor, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(12, 12, 12)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtCategoryInput)
+                                            .addComponent(txtAuthorInput)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtNewBookTitle)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtBookTitleInput))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtNewBookID, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtBookIDInput))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(102, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 128, Short.MAX_VALUE)
+                        .addGap(15, 15, 15)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel8)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtCopiesInput, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnAddBook)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnEditBook)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnDeleteBook)))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(225, 225, 225)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jButton1)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jButton2))
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(158, 158, 158))
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtBorrowMemberID))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 82, Short.MAX_VALUE))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btnReturn)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(txtBorrowBookID)
-                                        .addComponent(txtReturnDate)))))
-                        .addGap(0, 0, Short.MAX_VALUE))))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnBorrow)
-                .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(327, 327, 327)
+                        .addComponent(jLabel7))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(143, 143, 143)
+                        .addComponent(btnBorrow)
+                        .addGap(46, 46, 46)
+                        .addComponent(btnReturn)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(43, 43, 43)
+                .addGap(21, 21, 21)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton2))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtBorrowMemberID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAddBook)
+                    .addComponent(btnDeleteBook)
+                    .addComponent(btnEditBook))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(txtBorrowBookID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(txtReturnDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel8)
+                    .addComponent(txtCopiesInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtNewBookTitle)
+                            .addComponent(txtBookTitleInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtNewBookID)
+                            .addComponent(txtBookIDInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtNewAuthor)
+                            .addComponent(txtAuthorInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtCategoryInput, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNewCategory)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(txtBorrowMemberID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtBorrowBookID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtReturnDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5))))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBorrow)
                     .addComponent(btnReturn))
-                .addContainerGap(130, Short.MAX_VALUE))
+                .addGap(0, 22, Short.MAX_VALUE))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -210,107 +401,374 @@ if (jTable1.getRowSorter() != null) {
 
     private void btnBorrowActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrowActionPerformed
       String memberID = txtBorrowMemberID.getText().trim();
-String bookID = txtBorrowBookID.getText().trim();
+    String bookID = txtBorrowBookID.getText().trim();
+    String returnDate = txtReturnDate.getText().trim();
 
-if (memberID.isEmpty() || bookID.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Please enter Member ID and Book ID.");
-    return;
-}
+    if (memberID.isEmpty() || bookID.isEmpty() || returnDate.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please enter Member ID, Book ID and Return Date.");
+        return;
+    }
 
-// Check if member exists
-if (!ManageMembers.memberIDs.contains(memberID)) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Member ID does not exist.");
-    return;
-}
+    if (!ManageMembers.memberIDs.contains(memberID)) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Member ID does not exist.");
+        return;
+    }
 
-javax.swing.table.DefaultTableModel model =
-    (javax.swing.table.DefaultTableModel) jTable1.getModel();
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
 
-int bookRow = -1;
+    int bookRow = -1;
 
-// Find book by ID
-for (int i = 0; i < model.getRowCount(); i++) {
-    if (model.getValueAt(i, 0).toString().equals(bookID)) {
+ for (int i = 0; i < model.getRowCount(); i++) {
+
+    Object value = model.getValueAt(i, 0);
+
+    if (value != null && value.toString().equals(bookID)) {
         bookRow = i;
         break;
     }
 }
+    
 
-if (bookRow == -1) {
+    if (bookRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Book ID not found.");
+        return;
+    }
+
+    int availableCopies =
+        Integer.parseInt(model.getValueAt(bookRow, 5).toString());
+
+    if (availableCopies <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "No available copies of this book.");
+        return;
+    }
+
+    for (String[] record : borrowedRecords) {
+        if (record[0].equals(memberID) && record[1].equals(bookID)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "This member has already borrowed this book.");
+            return;
+        }
+    }
+
+    model.setValueAt(availableCopies - 1, bookRow, 5);
+
+    borrowedRecords.add(new String[]{
+        memberID, bookID, returnDate
+    });
+
     javax.swing.JOptionPane.showMessageDialog(this,
-        "Book ID not found.");
-    return;
-}
-
-// Check book availability
-String status = model.getValueAt(bookRow, 4).toString();
-
-if (!status.equalsIgnoreCase("Available")) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "This book is already borrowed.");
-    return;
-}
-
-// Update status
-model.setValueAt("Borrowed", bookRow, 4);
-
-javax.swing.JOptionPane.showMessageDialog(this,
-    "Book borrowed successfully!");
+        "Book borrowed successfully!");
     }//GEN-LAST:event_btnBorrowActionPerformed
 
     private void btnReturnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnActionPerformed
     String memberID = txtBorrowMemberID.getText().trim();
-String bookID = txtBorrowBookID.getText().trim();
+    String bookID = txtBorrowBookID.getText().trim();
 
-if (memberID.isEmpty() || bookID.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Please enter Member ID and Book ID.");
-    return;
-}
+    if (memberID.isEmpty() || bookID.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please enter Member ID and Book ID.");
+        return;
+    }
 
-// Check if member exists
-if (!ManageMembers.memberIDs.contains(memberID)) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "Member ID does not exist.");
-    return;
-}
+    if (!ManageMembers.memberIDs.contains(memberID)) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Member ID does not exist.");
+        return;
+    }
 
-javax.swing.table.DefaultTableModel model =
-    (javax.swing.table.DefaultTableModel) jTable1.getModel();
+    int recordIndex = -1;
 
-int bookRow = -1;
+    for (int i = 0; i < borrowedRecords.size(); i++) {
+        String[] record = borrowedRecords.get(i);
 
-// Find book by ID
-for (int i = 0; i < model.getRowCount(); i++) {
-    if (model.getValueAt(i, 0).toString().equals(bookID)) {
+        if (record[0].equals(memberID) && record[1].equals(bookID)) {
+            recordIndex = i;
+            break;
+        }
+    }
+
+    if (recordIndex == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "No borrowing record found for this member and book.");
+        return;
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    int bookRow = -1;
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+
+    Object value = model.getValueAt(i, 0);
+
+    if (value != null && value.toString().equals(bookID)) {
         bookRow = i;
         break;
     }
 }
 
-if (bookRow == -1) {
+    if (bookRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Book ID not found.");
+        return;
+    }
+
+    int availableCopies =
+        Integer.parseInt(model.getValueAt(bookRow, 5).toString());
+
+    int totalCopies =
+        Integer.parseInt(model.getValueAt(bookRow, 4).toString());
+
+    if (availableCopies >= totalCopies) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "All copies are already available.");
+        return;
+    }
+
+    model.setValueAt(availableCopies + 1, bookRow, 5);
+
+    borrowedRecords.remove(recordIndex);
+
     javax.swing.JOptionPane.showMessageDialog(this,
-        "Book ID not found.");
-    return;
-}
-
-// Check book status
-String status = model.getValueAt(bookRow, 4).toString();
-
-if (!status.equalsIgnoreCase("Borrowed")) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-        "This book is not currently borrowed.");
-    return;
-}
-
-// Update status
-model.setValueAt("Available", bookRow, 4);
-
-javax.swing.JOptionPane.showMessageDialog(this,
-    "Book returned successfully!");
+        "Book returned successfully!");
     }//GEN-LAST:event_btnReturnActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        Dashbord d = new Dashbord();
+        d.setLocationRelativeTo(null);
+        d.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        ViewBooks v = new ViewBooks();
+        v.setLocationRelativeTo(null);
+        v.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        ManageMembers m = new ManageMembers();
+        m.setLocationRelativeTo(null);
+        m.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        ManageLibrarians m = new ManageLibrarians();
+        m.setLocationRelativeTo(null);
+        m.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        ViewReports r = new ViewReports();
+        r.setLocationRelativeTo(null);
+        r.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        login l = new login();
+        l.setLocationRelativeTo(null);
+        l.setVisible(true);
+        this.dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
+
+    private void btnAddBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddBookActionPerformed
+        String bookID = txtBookIDInput.getText().trim();
+    String title = txtBookTitleInput.getText().trim();
+    String author = txtAuthorInput.getText().trim();
+    String category = txtCategoryInput.getText().trim();
+    String copiesText = txtCopiesInput.getText().trim();
+
+    if (bookID.isEmpty() || title.isEmpty()
+            || author.isEmpty() || category.isEmpty()
+            || copiesText.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please fill all book fields.");
+        return;
+    }
+
+    int copies;
+    try {
+        copies = Integer.parseInt(copiesText);
+        if (copies <= 0) {
+            throw new NumberFormatException();
+        }
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Number of Copies must be a positive number.");
+        return;
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+        Object value = model.getValueAt(i, 0);
+
+        if (value != null && value.toString().equals(bookID)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Book ID already exists.");
+            return;
+        }
+    }
+
+    model.addRow(new Object[]{
+        bookID, title, author, category, copies, copies
+    });
+
+    txtBookIDInput.setText("");
+    txtBookTitleInput.setText("");
+    txtAuthorInput.setText("");
+    txtCategoryInput.setText("");
+    txtCopiesInput.setText("");
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Book added successfully!");
+
+    }//GEN-LAST:event_btnAddBookActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+
+     int selectedRow = jTable1.getSelectedRow();
+
+    if (selectedRow != -1) {
+
+        int row = jTable1.convertRowIndexToModel(selectedRow);
+
+        javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+        txtBookIDInput.setText(String.valueOf(model.getValueAt(row, 0)));
+        txtBookTitleInput.setText(String.valueOf(model.getValueAt(row, 1)));
+        txtAuthorInput.setText(String.valueOf(model.getValueAt(row, 2)));
+        txtCategoryInput.setText(String.valueOf(model.getValueAt(row, 3)));
+        txtCopiesInput.setText(String.valueOf(model.getValueAt(row, 4)));
+    }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void btnEditBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditBookActionPerformed
+     System.out.println("ADD BUTTON CLICKED");
+        int selectedRow = jTable1.getSelectedRow();
+
+    if (selectedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please select a book first.");
+        return;
+    }
+
+    int row = jTable1.convertRowIndexToModel(selectedRow);
+
+    String bookID = txtBookIDInput.getText().trim();
+    String title = txtBookTitleInput.getText().trim();
+    String author = txtAuthorInput.getText().trim();
+    String category = txtCategoryInput.getText().trim();
+    String copiesText = txtCopiesInput.getText().trim();
+
+    if (bookID.isEmpty() || title.isEmpty() || author.isEmpty()
+            || category.isEmpty() || copiesText.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please fill all book fields.");
+        return;
+    }
+
+    int totalCopies;
+    try {
+        totalCopies = Integer.parseInt(copiesText);
+        if (totalCopies <= 0) {
+            throw new NumberFormatException();
+        }
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Number of Copies must be a positive number.");
+        return;
+    }
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+        if (i != row && model.getValueAt(i, 0).toString().equals(bookID)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Book ID already exists.");
+            return;
+        }
+    }
+
+    int oldTotal = Integer.parseInt(model.getValueAt(row, 4).toString());
+    int oldAvailable = Integer.parseInt(model.getValueAt(row, 5).toString());
+    int borrowedCopies = oldTotal - oldAvailable;
+
+    if (totalCopies < borrowedCopies) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Total copies cannot be less than borrowed copies.");
+        return;
+    }
+
+    int newAvailable = totalCopies - borrowedCopies;
+
+    model.setValueAt(bookID, row, 0);
+    model.setValueAt(title, row, 1);
+    model.setValueAt(author, row, 2);
+    model.setValueAt(category, row, 3);
+    model.setValueAt(totalCopies, row, 4);
+    model.setValueAt(newAvailable, row, 5);
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Book updated successfully!");
+
+
+    }//GEN-LAST:event_btnEditBookActionPerformed
+
+    private void btnDeleteBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteBookActionPerformed
+       int selectedRow = jTable1.getSelectedRow();
+
+    if (selectedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Please select a book first.");
+        return;
+    }
+
+    int row = jTable1.convertRowIndexToModel(selectedRow);
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    int totalCopies = Integer.parseInt(model.getValueAt(row, 4).toString());
+    int availableCopies = Integer.parseInt(model.getValueAt(row, 5).toString());
+
+    if (availableCopies < totalCopies) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Cannot delete this book because some copies are borrowed.");
+        return;
+    }
+
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Are you sure you want to delete this book?",
+        "Confirm Delete",
+        javax.swing.JOptionPane.YES_NO_OPTION);
+
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        model.removeRow(row);
+
+        txtBookIDInput.setText("");
+        txtBookTitleInput.setText("");
+        txtAuthorInput.setText("");
+        txtCategoryInput.setText("");
+        txtCopiesInput.setText("");
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Book deleted successfully!");
+}
+    }//GEN-LAST:event_btnDeleteBookActionPerformed
 
     /**
      * @param args the command line arguments
@@ -338,7 +796,10 @@ javax.swing.JOptionPane.showMessageDialog(this,
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddBook;
     private javax.swing.JButton btnBorrow;
+    private javax.swing.JButton btnDeleteBook;
+    private javax.swing.JButton btnEditBook;
     private javax.swing.JButton btnReturn;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -347,11 +808,36 @@ javax.swing.JOptionPane.showMessageDialog(this,
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
+    private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JMenuItem jMenuItem5;
+    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField txtAuthorInput;
+    private javax.swing.JTextField txtBookIDInput;
+    private javax.swing.JTextField txtBookTitleInput;
     private javax.swing.JTextField txtBorrowBookID;
     private javax.swing.JTextField txtBorrowMemberID;
+    private javax.swing.JTextField txtCategoryInput;
+    private javax.swing.JTextField txtCopiesInput;
+    private javax.swing.JLabel txtNewAuthor;
+    private javax.swing.JLabel txtNewBookID;
+    private javax.swing.JLabel txtNewBookTitle;
+    private javax.swing.JLabel txtNewCategory;
     private javax.swing.JTextField txtReturnDate;
     // End of variables declaration//GEN-END:variables
 }
